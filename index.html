@@ -199,12 +199,12 @@ const I={
  reasons:'<svg viewBox="0 0 32 32"><path d="M16 27C8 21 4 17 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z" fill="none" stroke="#fff" stroke-width="2.6"/><text x="16" y="19" text-anchor="middle" style="font:800 9px Inter;fill:#fff">100</text></svg>',
  notes:'<svg viewBox="0 0 32 32"><rect x="7" y="5" width="18" height="22" rx="3" fill="#fff"/><path d="M11 11h10M11 15h10M11 19h6" stroke="#c99a52" stroke-width="2" stroke-linecap="round"/></svg>'
 };
+I.photos=I.wrapped;   // Our Story (photos + quotes in one feed) uses the heart icon
 const APPS=[
  ['flight','Invitation','linear-gradient(135deg,#c99a52,#8a5a3c)'],
  ['notes','Plan','linear-gradient(135deg,#f3c58a,#c99a52)'],
  ['maps','Maps','linear-gradient(135deg,#8aa07a,#4f6b45)'],
- ['wrapped','Our Story','linear-gradient(135deg,#b3302a,#6b4330)'],
- ['photos','Photos','#fff'],
+ ['photos','Our Story','linear-gradient(135deg,#b3302a,#6b4330)'],
  ['reasons','Reasons','linear-gradient(135deg,#f3a6a0,#c94b45)'],
  ['msg','Messages','linear-gradient(135deg,#7ac77a,#3c9a4a)'],
  ['gift','Gift','linear-gradient(135deg,#e8a7a0,#b3302a)']
@@ -399,9 +399,35 @@ X.maps=()=>{
  $('openm').onclick=()=>{if(isPrev()||T()<=0)reveal()};
 };
 
+/* Our Story: one scrolling feed. Each story quote sits on its photo as a big card,
+   followed by two more photos. Every photo appears once. */
+const FEED=[];   // filled on first open (the quotes S are defined further down)
+const buildFeed=()=>{if(FEED.length)return;const nm=f=>f.replace(/\.\w+$/,'');const by=Object.fromEntries(PH.map(p=>[nm(p[0]),p]));
+ const qs=S.filter(s=>s.img),used=new Set(qs.map(s=>nm(s.img))),rest=PH.filter(p=>!used.has(nm(p[0])));
+ qs.forEach(s=>{FEED.push({p:by[nm(s.img)]||[s.img,''],s});rest.splice(0,2).forEach(p=>FEED.push({p}))});
+ rest.forEach(p=>FEED.push({p}))};
+const feedHTML=()=>{buildFeed();let h='',row=[];const flush=()=>{if(row.length){h+=`<div class="pr">${row.join('')}</div>`;row=[]}};
+ FEED.forEach(({p:[f,c],s},j)=>{
+  if(s){flush();h+=`<button class="qc" data-i="${j}" aria-label="${esc(c)}" style="background-image:url(${IM(f)})${s.pos?';background-position:'+s.pos:''}"><div class="k">${s.k}</div><div class="big${s.ar?' ar':''}">${s.big}</div><div class="sm">${s.sm}</div></button>`}
+  else row.push(`<button data-i="${j}" aria-label="${esc(c)}"><img src="${IM(f)}" alt="${esc(c)}"><span>${esc(c)}</span></button>`)});
+ flush();return h};
 R.photos=()=>`<style>
-.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-.pg button img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%}
+.stc{text-align:center;padding:34px 22px 28px;background:radial-gradient(circle at 30% 20%,#8a5a3c,var(--choc) 60%);color:#fff}
+.stc .k,.qc .k{font-size:14px;font-weight:600;opacity:.85}
+.stc .big{font-weight:800;font-size:34px;line-height:1.05;margin:6px 0 8px}
+.stc .big em,.qc .big em{font-style:normal;color:#f3c58a}
+.stc .sm{opacity:.9}
+.stc small{display:block;margin-top:14px;font-size:13px;opacity:.75}
+.qc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:4/5;margin-top:2px;padding:0 20px 22px;color:#fff;text-align:start;background:var(--choc) center 25%/cover}
+.qc::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(20,10,6,.88))}
+.qc>*{position:relative}
+.qc .big{font-weight:800;font-size:32px;line-height:1.05;margin:4px 0 6px;text-wrap:balance}
+.qc .big.ar{font-weight:700;font-size:30px;line-height:1.45}
+.qc .sm{font-size:16px;opacity:.95}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px}
+.pr button{position:relative;display:block}
+.pr img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%}
+.pr span{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 6px;background:linear-gradient(transparent,rgba(20,10,6,.72));color:#fff;font-family:Caveat,cursive;font-size:21px;line-height:1.05;text-align:center}
 .lb{position:absolute;inset:0;z-index:9;background:rgba(20,10,6,.94);display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
 .lb.on{display:flex}
 .lb .pol{background:#fff;padding:10px 10px 0;width:min(100%,340px);transform:rotate(-2deg)}
@@ -410,20 +436,20 @@ R.photos=()=>`<style>
 .lb .nav{display:flex;gap:12px;margin-top:20px}
 .lb .nav button{min-height:44px;min-width:88px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-weight:600}
 </style>
-<div class="pad" style="padding:14px 14px 6px"><h2 style="margin:0;font-size:24px">Memories</h2><p style="margin:2px 0 0;color:var(--soft)">${PH.length} photos · all of them with you</p></div>
-<div class="pg">${PH.map(([f,c],i)=>`<button data-i="${i}" aria-label="${esc(c)}"><img src="${IM(f)}" alt="${esc(c)}"></button>`).join('')}</div>
+<div class="stc"><div class="k">${S[0].k}</div><div class="big">${S[0].big}</div><div class="sm">${S[0].sm}</div><small>${PH.length} memories · tap any photo to hear its song ♪</small></div>
+<div class="stf">${feedHTML()}</div>
 <p class="qt" style="padding:0 18px 40px">I'd choose you in every photo, every place, every year</p>
 <div class="lb" id="lb"><div class="pol"><img id="lbi" alt=""><p id="lbc"></p></div><p id="lbm" style="color:#f3c58a;margin:12px 0 0;min-height:1.3em"></p><div class="nav"><button id="lbp">‹ prev</button><button id="lbx">close</button><button id="lbn">next ›</button></div></div>`;
 X.photos=()=>{
- let k=0;const lb=$('lb');sheet.appendChild(lb);
+ let k=0;const lb=$('lb');sheet.appendChild(lb);const L=FEED.map(x=>x.p);   // feed order
  let au=null;const stop=()=>{if(au){au.pause();au=null}$('lbm').textContent=''};
- const sh=i=>{k=(i+PH.length)%PH.length;$('lbi').src=IM(PH[k][0]);$('lbc').textContent=PH[k][1];lb.classList.add('on');
-  stop();const f=PH[k][0].replace(/\.\w+$/,'');const a=new Audio();au=a;pauseMusic();
+ const sh=i=>{k=(i+L.length)%L.length;$('lbi').src=IM(L[k][0]);$('lbc').textContent=L[k][1];lb.classList.add('on');
+  stop();const f=L[k][0].replace(/\.\w+$/,'');const a=new Audio();au=a;pauseMusic();
   const tmp='audio/tmp'+(k%6+1)+'.wav',list=[...(SONG[f]?['audio/'+SONG[f]]:[]),'audio/'+f+'.mp3','audio/'+f+'.m4a',tmp];
   const t0=sec(START[f]);a.addEventListener('loadedmetadata',()=>{if(!a.src.endsWith('.wav')&&t0)a.currentTime=t0});
   playFirst(a,list).then(()=>{if(au===a)$('lbm').textContent=a.src.endsWith('.wav')?'♪ a little tune (our song coming soon)':'♪ playing our song'}).catch(()=>{if(au===a)$('lbm').textContent='♪ tap the photo to play'});
   a.ontimeupdate=()=>{if(a.currentTime>(a.src.endsWith('.wav')?0:t0)+30)a.pause()}};
- document.querySelectorAll('.pg button').forEach(b=>b.onclick=()=>sh(+b.dataset.i));
+ document.querySelectorAll('.stf [data-i]').forEach(b=>b.onclick=()=>sh(+b.dataset.i));
  $('lbp').onclick=()=>sh(k-1);$('lbn').onclick=()=>sh(k+1);$('lbx').onclick=()=>{stop();lb.classList.remove('on')};$('lbi').onclick=()=>{if(au)au.play().catch(()=>{})};
 };
 $('back').addEventListener('click',()=>{if(endCall)endCall();const lb=$('lb');if(lb)lb.remove();const lt=$('letter');if(lt)lt.remove()});
