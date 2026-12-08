@@ -411,7 +411,7 @@ R.photos=()=>`<style>
 .lb .nav button{min-height:44px;min-width:88px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-weight:600}
 </style>
 <div class="pad" style="padding:14px 14px 6px"><h2 style="margin:0;font-size:24px">Memories</h2><p style="margin:2px 0 0;color:var(--soft)">${PH.length} photos · all of them with you</p></div>
-<div class="pg">${PH.map(([f,c],i)=>`<button data-i="${i}" aria-label="${esc(c)}"><img src="${IM(f)}" alt="${esc(c)}" loading="lazy"></button>`).join('')}</div>
+<div class="pg">${PH.map(([f,c],i)=>`<button data-i="${i}" aria-label="${esc(c)}"><img src="${IM(f)}" alt="${esc(c)}"></button>`).join('')}</div>
 <p class="qt" style="padding:0 18px 40px">I'd choose you in every photo, every place, every year</p>
 <div class="lb" id="lb"><div class="pol"><img id="lbi" alt=""><p id="lbc"></p></div><p id="lbm" style="color:#f3c58a;margin:12px 0 0;min-height:1.3em"></p><div class="nav"><button id="lbp">‹ prev</button><button id="lbx">close</button><button id="lbn">next ›</button></div></div>`;
 X.photos=()=>{
@@ -697,16 +697,25 @@ const S=[
 let si=0,tm=null;const NX=ORDER[ORDER.indexOf('wrapped')+1];   // story's last slide leads to the next step
 function drawS(){
  $('bars').innerHTML=S.map((_,i)=>`<i class="${i<si?'done':i===si?'run':''}"><b></b></i>`).join('');
- const s=S[si];
- $('slides').innerHTML=`<div class="sl${s.c?' cover':''}" style="${s.img?`background-image:url(${IM(s.img)})`:''}${s.pos?';background-position:'+s.pos:''}"><div class="k">${s.k}</div><div class="big${s.ar?' ar':''}">${s.big}</div><div class="sm">${s.sm}</div>${s.go?`<button class="go" id="sgo">Next: ${APPS.find(a=>a[0]===NX)[1]} ›</button>`:''}</div>`;
+ const s=S[si],u=s.img&&IM(s.img),p=u&&PM[u],my=si;
+ $('slides').innerHTML=`<div class="sl${s.c?' cover':''}" style="${s.img?`background-image:url(${p&&p.naturalWidth?p.src:u})`:''}${s.pos?';background-position:'+s.pos:''}"><div class="k">${s.k}</div><div class="big${s.ar?' ar':''}">${s.big}</div><div class="sm">${s.sm}</div>${s.go?`<button class="go" id="sgo">Next: ${APPS.find(a=>a[0]===NX)[1]} ›</button>`:''}</div>`;
  if(s.go)$('sgo').onclick=e=>{e.stopPropagation();closeStory();openApp(NX)};
- clearTimeout(tm);if(si<S.length-1)tm=setTimeout(()=>{si++;drawS()},5000);
+ // a slide's 5 seconds start once its picture is ready (at most 4 s wait)
+ const start=()=>{if(si!==my||!$('story').classList.contains('on'))return;clearTimeout(tm);if(si<S.length-1)tm=setTimeout(()=>{si++;drawS()},5000)};
+ clearTimeout(tm);
+ if(p&&!p.naturalWidth){p.addEventListener('load',()=>{if(si===my){const d=$('slides').firstElementChild;if(d)d.style.backgroundImage=`url(${p.src})`}start()},{once:true});tm=setTimeout(start,4000)}else start();
 }
 function openStory(){si=0;$('story').classList.add('on');drawS();visit('wrapped')}
 function closeStory(){clearTimeout(tm);$('story').classList.remove('on')}
 $('sx').onclick=closeStory;
 $('tl').onclick=()=>{si=Math.max(0,si-1);drawS()};
 $('tr').onclick=()=>{if(si<S.length-1){si++;drawS()}else closeStory()};
+
+/* ---------- load every picture up front, and retry any that fail ---------- */
+const PM={};
+const pre=u=>{if(PM[u])return;const im=new Image();let n=0;im.onerror=()=>{if(n++<3)setTimeout(()=>{im.src=u+'?r='+Date.now()},1500*n)};im.src=u;PM[u]=im};
+['img/wall2.webp','img/tag.jpg','img/pink.jpg',...S.filter(s=>s.img).map(s=>IM(s.img)),...PH.map(p=>IM(p[0]))].forEach(pre);
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;const src=t.getAttribute('src');if(!src)return;const n=+(t.dataset.retry||0);if(n<3){t.dataset.retry=n+1;setTimeout(()=>{t.src=src.split('?')[0]+'?r='+Date.now()},1500*(n+1))}},true);
 }
 </script>
 </body>
