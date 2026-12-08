@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>For Hamoudy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful and tender; a private phone made for one person
+   IDEA: a phone whose apps are the birthday (Wrapped stories, calendar invite, classified map, chat, photos, boarding pass, gift)
+   PICTURE: their real photo as the lock-screen wallpaper; each app a full screen
+   COLOUR and TYPE: chocolate, cream and gold from the wallpaper, one red; Inter UI, Caveat handwriting, Aref Ruqaa Arabic
+   LAYOUT: full screen on phones, a phone frame on wider screens */
+:root{--choc:#3d2418;--choc2:#6b4330;--cream:#f6efe4;--gold:#c99a52;--red:#b3302a;--ink:#1f140e;--soft:#8a7364}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#1a110c;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.hand{font-family:Caveat,cursive}.ar{font-family:"Aref Ruqaa",serif;direction:rtl}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.phone{position:relative;width:100vw;height:100dvh;overflow:hidden;background:var(--choc)}
+@media(min-width:600px){.phone{width:390px;height:min(820px,94dvh);border-radius:48px;box-shadow:0 0 0 12px #0c0806,0 0 0 14px #3a2a20,0 30px 80px rgba(0,0,0,.6)}}
+.wall{position:absolute;inset:0;background:url(img/wall2.webp) 52% 20%/cover}
+.scr{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.8,.2,1),opacity .35s}
+.sbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:600;font-size:15px;color:#fff;z-index:5;pointer-events:none}
+.sbar.dark{color:var(--ink)}
+.mus{position:absolute;z-index:8;top:6px;left:50%;margin-left:-18px;width:36px;height:30px;border-radius:15px;background:rgba(0,0,0,.35);color:#fff;font-size:16px}
+.mus.on{background:var(--red);animation:nu 1.6s ease-in-out infinite}
+.scr2{position:relative;margin-top:10px;border-radius:16px;overflow:hidden}
+.scr2 canvas{position:absolute;inset:0;touch-action:none;cursor:grab;border-radius:16px}
+.scr2 .sh{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:13px;color:#3d2418;pointer-events:none}
+.fh{position:absolute;bottom:-40px;z-index:20;pointer-events:none;animation:fly 3s ease-in forwards}
+@keyframes fly{to{transform:translateY(-110vh) rotate(25deg);opacity:.2}}
+</style>
+<div class="phone" id="phone">
+  <div class="sbar" id="sbar"><span>12:00</span><span>100% love</span></div>
+  <button class="mus" id="mus" style="display:none" aria-label="Music">♪</button>
+
+  <!-- LOCK -->
+  <style>
+  #lock{z-index:3;color:#fff;cursor:pointer}
+  #lock::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 35%,transparent 55%,rgba(0,0,0,.55))}
+  .lk{position:absolute;z-index:1;left:0;right:0;top:41%;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+  .lk .d{font-weight:600;font-size:18px;opacity:.95}
+  .lk .t{font-weight:700;font-size:86px;line-height:1;letter-spacing:-2px}
+  .note{position:absolute;z-index:1;left:12px;right:12px;bottom:110px;background:rgba(246,239,228,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:12px 14px;color:var(--ink);display:flex;gap:10px;align-items:center;animation:drop .6s .6s both}
+  @keyframes drop{from{transform:translateY(20px);opacity:0}}
+  .note img{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
+  .note b{font-size:15px}.note p{margin:0;font-size:15px}
+  .note small{color:var(--soft);font-size:13px;margin-inline-start:auto;align-self:flex-start}
+  .swipe{position:absolute;z-index:1;bottom:30px;left:0;right:0;text-align:center;font-size:15px;opacity:.9}
+  .swipe::after{content:"";display:block;width:134px;height:5px;border-radius:3px;background:#fff;margin:12px auto 0}
+  #lock.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+  </style>
+  <div class="scr" id="lock">
+    <div class="wall"></div>
+    <div class="lk"><div class="d">Saturday, 30 January</div><div class="t">12:00</div></div>
+    <div class="note"><img src="img/tag.jpg" alt=""><div><b>حرم الحاج أحمد</b><p>Happy birthday Habibii — unlock, I made you something</p></div><small>now</small></div>
+    <div class="swipe">tap to unlock</div>
+  </div>
+  <style>
+  #pad{position:absolute;inset:0;z-index:4;background:rgba(30,18,12,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;display:none;flex-direction:column;align-items:center;padding-top:90px}
+  #pad.on{display:flex}
+  #pad h3{margin:0;font-weight:600;font-size:19px}
+  #pad .ph2{margin:6px 0 0;font-size:14px;opacity:.85}
+  .dots{display:flex;gap:16px;margin:22px 0 8px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}.dots i.f{background:#fff}
+  .dots.err{animation:shk .45s}
+  @keyframes shk{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+  #pmsg{min-height:1.4em;font-size:14px;color:#f3c58a;text-align:center;padding:0 20px}
+  .keys{display:grid;grid-template-columns:repeat(3,76px);gap:16px 22px;margin-top:14px}
+  .keys button{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:30px;font-weight:400}
+  .keys button.sm{background:none;font-size:16px}
+  .keys button:active{background:rgba(255,255,255,.35)}
+  </style>
+  <div id="pad"><h3>Enter passcode</h3><p class="ph2">our special date</p><div class="dots" id="dots"></div><p id="pmsg"></p><div class="keys" id="keys"></div></div>
+
+  <!-- HOME -->
+  <style>
+  #home{z-index:1}
+  #home .wall{filter:saturate(1.05)}
+  #home::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.05) 30%,rgba(0,0,0,.45))}
+  .wid{position:relative;margin:60px 18px 0;background:rgba(246,239,228,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+  .wid .n{font-weight:800;font-size:44px;line-height:1;color:var(--red)}
+  .wid .l{font-size:14px;color:var(--choc2)}.wid .l b{display:block;color:var(--ink);font-size:16px}
+  .wid2{position:relative;margin:10px 18px 0;background:rgba(61,36,24,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:10px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;color:#fff}
+.wid2 b{display:block;font-size:24px;font-weight:800;line-height:1.1}.wid2 small{font-size:11px;opacity:.8}
+.wid2 p{grid-column:1/-1;margin:4px 0 0;font-size:12px;color:#f3c58a}
+.grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px;padding:22px 18px 0}
+  .app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .15s}
+  .app:active .ic{transform:scale(.9)}
+  .ic svg{width:32px;height:32px}
+  .pb{height:5px;border-radius:3px;background:rgba(61,36,24,.15);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
+.ic{position:relative}.ic.nextup{animation:nu 1.6s ease-in-out infinite}
+@keyframes nu{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(246,239,228,.55),0 4px 12px rgba(0,0,0,.25)}}
+.ic.nextup::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;text-shadow:none}
+.oldbadge::after{content:"1";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;text-shadow:none}
+  .dock{position:absolute;left:12px;right:12px;bottom:18px;height:88px;border-radius:30px;background:rgba(246,239,228,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:0 10px}
+  .dock .app>span:last-child{display:none}
+  .toast{position:absolute;z-index:4;left:10px;right:10px;top:50px;background:rgba(246,239,228,.95);border-radius:22px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(calc(-100% - 70px));visibility:hidden;transition:transform .5s cubic-bezier(.3,.8,.2,1);text-align:start;width:auto}
+  .toast.on{transform:none;visibility:visible}
+  .toast img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+  .toast p{margin:0;font-size:15px}
+  </style>
+  <div class="scr" id="home">
+    <div class="wall"></div>
+    <div class="wid"><div class="n">30</div><div class="l" style="flex:1"><b>Your birthday, step by step</b><span id="wtxt">open your Invitation first</span><div class="pb"><i id="prog"></i></div></div></div>
+    <div class="wid2"><div><b id="tgd">0</b><small>days</small></div><div><b id="tgh">0</b><small>hours</small></div><div><b id="tgm">0</b><small>minutes</small></div><p>together since 17 July ♥</p></div>
+    <div class="grid" id="grid"></div>
+    <div class="dock" id="dock"></div>
+  </div>
+  <button class="toast" id="toast"><img src="img/pink.jpg" alt=""><p><b>حرم الحاج أحمد</b><br>you've got an invitation, open it</p></button>
+
+  <!-- APP SHEET -->
+  <style>
+  #sheet{z-index:6;background:var(--cream);transform:translateY(105%);display:flex;flex-direction:column}
+  #sheet.on{transform:none}
+  .hdr{flex:none;height:96px;padding:48px 16px 0;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e6dccb;background:var(--cream)}
+  .hdr button{color:var(--red);font-weight:600;font-size:17px;min-height:44px;padding-inline-end:8px}
+  .hdr h1{margin:0;font-size:17px;font-weight:700;flex:1;text-align:center;padding-inline-end:52px}
+  .body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .pad{padding:18px 18px 40px}
+  .qt{font-family:Caveat,cursive;font-size:24px;color:var(--choc2);text-align:center;margin:20px 0 0;line-height:1.2}
+  .qt.ar{font-family:"Aref Ruqaa",serif;font-size:22px;color:var(--red)}
+  .btn{min-height:48px;border-radius:14px;background:var(--choc);color:#fff;font-weight:600;padding:0 20px;width:100%}
+  .btn.ghost{background:transparent;color:var(--choc);border:2px solid var(--choc)}
+  input{font:inherit;font-size:16px;min-height:48px;width:100%;border-radius:14px;border:2px solid #e0d3bd;padding:0 14px;background:#fff;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--gold)}
+  .saved{min-height:1.4em;margin:10px 0 0;text-align:center;font-weight:600;color:var(--choc2)}
+.nxw{padding:8px 18px 40px;text-align:center}.nxw p{margin:0 0 10px;color:var(--soft);font-size:14px}
+.nxw.end .hand{font-size:34px;color:var(--red);margin:0}.nxw.end p{font-size:16px}
+  </style>
+  <div class="scr" id="sheet"><div class="hdr" id="hdr"><button id="back">‹ Home</button><h1 id="atitle"></h1></div><div class="body" id="abody"></div></div>
+
+  <!-- STORIES (Wrapped) -->
+  <style>
+  #story{z-index:7;background:#000;opacity:0;pointer-events:none;color:#fff}
+  #story.on{opacity:1;pointer-events:auto}
+  .bars{position:absolute;top:50px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+  .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+  .bars i b{display:block;height:100%;width:0;background:#fff}
+  .bars i.done b{width:100%}
+  .bars i.run b{animation:fill 5s linear forwards}
+  @keyframes fill{to{width:100%}}
+  .sx{position:absolute;top:62px;right:12px;z-index:4;width:44px;height:44px;font-size:28px;color:#fff}
+  .sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 70px;background:var(--choc) center/cover}
+  .sl::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,10,6,.85))}
+  .sl>*{position:relative}
+  .sl .k{font-size:15px;font-weight:600;text-transform:none;opacity:.85}
+  .sl .big{font-weight:800;font-size:clamp(38px,11vw,50px);line-height:1.02;margin:6px 0 8px;text-wrap:balance}
+  .sl .big em{font-style:normal;color:#f3c58a}
+  .sl .sm{font-size:17px;opacity:.95}
+  .sl.cover{justify-content:center;text-align:center;background:radial-gradient(circle at 30% 20%,#8a5a3c,var(--choc) 60%)}
+  .sl.cover::before{display:none}
+  .sl .go{z-index:5;margin-top:22px;background:#fff;color:var(--choc);font-weight:700;border-radius:999px;min-height:48px;padding:0 24px;align-self:center}
+  .tz{position:absolute;top:0;bottom:0;width:35%;z-index:2}
+  .tz.l{left:0}.tz.r{right:0;width:65%}
+  </style>
+  <div class="scr" id="story"><div class="bars" id="bars"></div><button class="sx" id="sx" aria-label="Close">×</button><div id="slides"></div><div class="tz l" id="tl"></div><div class="tz r" id="tr"></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- settings (edit here) ---------- */
+const CODE='1707';            // lock-screen passcode: engagement date 17/7 (DDMM)
+const CODE_HINT='the day we got engaged (day + month)';
+const OPEN_AT=new Date(2027,0,30,12,0,0);   // gift unlocks here
+const U=s=>new TextDecoder().decode(Uint8Array.from(atob(s.split('').reverse().join('')),c=>c.charCodeAt(0)));   // un-hides secret text
+const PLACE=U('lZWYDBSYk52T'), PLACE_AREA=U('=EWayRmbhhXZsFEIsEmc19WbhFWT');   // hidden on purpose; revealed on 30 Jan 12:00
+const SINCE=new Date(2026,6,17);   // engagement day 17/7
+/* Songs: upload audio/<photo name>.mp3 (e.g. audio/gold.mp3, audio/shy.mp3) and that photo plays it.
+   To use one song for several photos: SONG={gold:'our-song.mp3', sofa:'our-song.mp3'}.
+   START: where the 30 seconds begin, e.g. START={gold:'1:15'}. Without a start it plays from 0:00. */
+const SONG={};
+const START={};
+const sec=t=>{if(!t)return 0;const p=String(t).split(':').map(Number);return p.length>1?p[0]*60+p[1]:p[0]};
+const playFirst=(a,list)=>{let i=0;const go=()=>{a.src=list[i];return a.play().catch(e=>{if(++i<list.length)return go();throw e})};return go()};   // tries each file until one plays
+const isPrev=()=>location.hash==='#preview';    // open the link with #preview to see the gift reveal now
+/* ---------- icons ----------- */
+const I={
+ wrapped:'<svg viewBox="0 0 32 32"><path d="M16 27C8 21 4 17 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z" fill="#fff"/></svg>',
+ cal:'<svg viewBox="0 0 32 32"><text x="16" y="10" text-anchor="middle" style="font:700 7px Inter;fill:#b3302a">SAT</text><text x="16" y="27" text-anchor="middle" style="font:700 17px Inter;fill:#1f140e">30</text></svg>',
+ maps:'<svg viewBox="0 0 32 32"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#fff" opacity=".9"/><path d="M16 9c-3 0-5 2-5 5 0 4 5 9 5 9s5-5 5-9c0-3-2-5-5-5z" fill="#b3302a"/><text x="16" y="17" text-anchor="middle" style="font:700 7px Inter;fill:#fff">?</text></svg>',
+ msg:'<svg viewBox="0 0 32 32"><path d="M16 6C9 6 4 10 4 15.5c0 3 1.6 5.6 4 7.3L7 27l5-2.4c1.2.3 2.6.5 4 .5 7 0 12-4.3 12-9.6S23 6 16 6z" fill="#fff"/></svg>',
+ photos:'<svg viewBox="0 0 32 32"><g opacity=".95"><ellipse cx="16" cy="9" rx="4" ry="6" fill="#f3c58a"/><ellipse cx="16" cy="23" rx="4" ry="6" fill="#b3302a"/><ellipse cx="9" cy="16" rx="6" ry="4" fill="#c99a52"/><ellipse cx="23" cy="16" rx="6" ry="4" fill="#e8a7a0"/></g></svg>',
+ flight:'<svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="2" fill="#fff"/><path d="M4 9l12 9 12-9" fill="none" stroke="#c99a52" stroke-width="2"/><path d="M16 21c-2-1.6-4-3-4-4.6a2 2 0 0 1 4-.6 2 2 0 0 1 4 .6c0 1.6-2 3-4 4.6z" fill="#b3302a"/></svg>',
+ gift:'<svg viewBox="0 0 32 32"><rect x="6" y="13" width="20" height="14" rx="2" fill="#fff"/><rect x="5" y="9" width="22" height="6" rx="2" fill="#fff"/><rect x="14.5" y="9" width="3" height="18" fill="#b3302a"/><path d="M16 9c-3-5-8-3-5 0zM16 9c3-5 8-3 5 0z" fill="none" stroke="#fff" stroke-width="2.2"/></svg>',
+ openwhen:'<svg viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="16" rx="2" fill="#fff"/><path d="M4 10l12 9 12-9" fill="none" stroke="#a9845a" stroke-width="2"/><circle cx="16" cy="19" r="3.4" fill="#b3302a"/></svg>',
+ reasons:'<svg viewBox="0 0 32 32"><path d="M16 27C8 21 4 17 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 15z" fill="none" stroke="#fff" stroke-width="2.6"/><text x="16" y="19" text-anchor="middle" style="font:800 9px Inter;fill:#fff">100</text></svg>',
+ notes:'<svg viewBox="0 0 32 32"><rect x="7" y="5" width="18" height="22" rx="3" fill="#fff"/><path d="M11 11h10M11 15h10M11 19h6" stroke="#c99a52" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const APPS=[
+ ['flight','Invitation','linear-gradient(135deg,#c99a52,#8a5a3c)'],
+ ['notes','Plan','linear-gradient(135deg,#f3c58a,#c99a52)'],
+ ['maps','Maps','linear-gradient(135deg,#8aa07a,#4f6b45)'],
+ ['wrapped','Our Story','linear-gradient(135deg,#b3302a,#6b4330)'],
+ ['photos','Photos','#fff'],
+ ['reasons','Reasons','linear-gradient(135deg,#f3a6a0,#c94b45)'],
+ ['msg','Messages','linear-gradient(135deg,#7ac77a,#3c9a4a)'],
+ ['gift','Gift','linear-gradient(135deg,#e8a7a0,#b3302a)']
+];
+const ORDER=APPS.map(a=>a[0]);
+const appBtn=([id,name,bg])=>`<button class="app" data-app="${id}"><span class="ic" style="background:${bg}">${I[id]}</span><span>${name}</span></button>`;
+$('grid').innerHTML=APPS.map(appBtn).join('');
+$('dock').innerHTML=['msg','flight','photos','gift'].map(id=>appBtn(APPS.find(a=>a[0]===id))).join('');
+const seen=new Set();
+function paint(){
+  const nx=ORDER.find(id=>!seen.has(id));
+  document.querySelectorAll('[data-app] .ic').forEach(ic=>{const id=ic.parentElement.dataset.app;ic.classList.toggle('nextup',id===nx);ic.dataset.n=ORDER.indexOf(id)+1});
+  const k=seen.size;$('prog').style.width=(k/ORDER.length*100)+'%';
+  $('wtxt').textContent=nx?`${k} of ${ORDER.length} opened · next: ${APPS.find(a=>a[0]===nx)[1]}`:'all opened · see you on 30 January';
+}
+function visit(id){seen.add(id);paint()}
+
+/* ---------- together counter ---------- */
+const tog=()=>{let d=Math.max(0,new Date()-SINCE);const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;$('tgd').textContent=D;$('tgh').textContent=H;$('tgm').textContent=Math.floor(d/6e4)};
+tog();setInterval(tog,30000);
+/* ---------- sounds ---------- */
+const ding=new Audio('audio/ding.wav');ding.volume=.8;
+const pingS=(v=.8)=>{try{ding.currentTime=0;ding.volume=v;ding.play().catch(()=>{})}catch(e){}};
+/* ---------- scratch card ---------- */
+function scratch(box,html,done){
+ box.innerHTML=`<div class="under">${html}</div><canvas></canvas><p class="sh">scratch with your finger \u2665</p>`;
+ const cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),under=box.querySelector('.under');
+ const W=box.clientWidth,H=Math.max(under.offsetHeight,180);box.style.height=H+'px';
+ const dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.scale(dpr,dpr);
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#d9b276');g.addColorStop(.5,'#f3dcae');g.addColorStop(1,'#b98a5a');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(61,36,24,.18)';for(let i=0;i<60;i++){ctx.font=(12+Math.random()*14)+'px serif';ctx.fillText('\u2665',Math.random()*W,Math.random()*H)}
+ ctx.fillStyle='#3d2418';ctx.font='700 22px Caveat, cursive';ctx.textAlign='center';ctx.fillText('scratch me',W/2,H/2+7);
+ ctx.globalCompositeOperation='destination-out';
+ let down=false,fin=false,n=0;
+ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const check=()=>{const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=4*40){t++;if(d[i]===0)c++}
+  if(c/t>.5&&!fin){fin=true;cv.style.transition='opacity .6s';cv.style.opacity=0;box.querySelector('.sh').remove();setTimeout(()=>{cv.remove();box.style.height='';done&&done()},600)}};
+ const dr=e=>{if(!down||fin)return;e.preventDefault();const[x,y]=pt(e);ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill();if(++n%12===0)check()};
+ cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);dr(e)});
+ cv.addEventListener('pointermove',dr);cv.addEventListener('pointerup',()=>{down=false;check()});cv.addEventListener('pointercancel',()=>down=false);
+}
+/* ---------- hearts ---------- */
+function hearts(){const ph=$('phone');for(let i=0;i<34;i++){const h=document.createElement('span');h.className='fh';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.fontSize=(16+Math.random()*26)+'px';h.style.color=['#b3302a','#e8a7a0','#c99a52','#f3c9c4'][i%4];h.style.animationDelay=(Math.random()*1.2)+'s';h.style.animationDuration=(2.6+Math.random()*1.8)+'s';ph.appendChild(h);setTimeout(()=>h.remove(),5200)}}
+/* ---------- music ---------- */
+const bg=new Audio('audio/bg.mp3');bg.loop=true;bg.volume=.6;let hasBg=false;
+bg.addEventListener('canplay',()=>{hasBg=true;$('mus').style.display=''},{once:true});
+function pauseMusic(){if(!bg.paused){bg.pause();$('mus').classList.remove('on')}}
+$('mus').onclick=e=>{e.stopPropagation();if(bg.paused){bg.play().then(()=>$('mus').classList.add('on')).catch(()=>{})}else pauseMusic()};
+/* ---------- lock & toast ---------- */
+const unlock=()=>{$('lock').classList.add('gone');$('pad').classList.remove('on');paint();if(hasBg)bg.play().then(()=>$('mus').classList.add('on')).catch(()=>{});setTimeout(()=>{$('toast').classList.add('on');pingS()},1400);setTimeout(()=>$('toast').classList.remove('on'),7400)};
+let pin='',miss=0;
+const drawPin=()=>{$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pin.length?'f':''}"></i>`).join('')};
+$('lock').onclick=()=>{$('pad').classList.add('on');drawPin()};
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','hint','0','⌫'].map(k=>`<button data-k="${k}" class="${k.length>1?'sm':''}">${k}</button>`).join('');
+$('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ if(k==='hint'){$('pmsg').textContent='hint: '+CODE_HINT;return}
+ if(k==='⌫'){pin=pin.slice(0,-1);drawPin();return}
+ if(pin.length<4){pin+=k;drawPin()}
+ if(pin.length===4){if(pin===CODE){$('pmsg').textContent='welcome, Habibii';setTimeout(unlock,350)}else{miss++;$('dots').classList.add('err');$('pmsg').textContent=miss>1?'try again, Habibii — hint: '+CODE_HINT:'try again, Habibii';setTimeout(()=>{$('dots').classList.remove('err');pin='';drawPin()},500)}}};
+$('toast').onclick=()=>{$('toast').classList.remove('on');openApp(ORDER[0])};
+
+/* ---------- sheet ---------- */
+const sheet=$('sheet');let endCall=null;
+function footer(id){
+  const i=ORDER.indexOf(id),n=ORDER[i+1];
+  if(n){const nm=APPS.find(a=>a[0]===n)[1];return `<div class="nxw"><p>step ${i+1} of ${ORDER.length}</p><button class="btn" data-app="${n}">Next: ${nm} ›</button></div>`}
+  return `<div class="nxw end"><p class="hand">That's everything, Habibii.</p><p>See you on 30 January at 12:00 — look handsome.</p><button class="btn ghost" id="endb">back home</button></div>`;
+}
+function openApp(id){
+  if(endCall)endCall();const lb=$('lb');if(lb)lb.remove();const lt0=$('letter');if(lt0)lt0.remove();
+  if(id==='wrapped'){sheet.classList.remove('on');$('sbar').classList.remove('dark');return openStory()}
+  const a=APPS.find(x=>x[0]===id);$('atitle').textContent=a[1];
+  $('abody').innerHTML=R[id]()+footer(id);sheet.classList.add('on');$('sbar').classList.add('dark');$('abody').scrollTop=0;
+  (X[id]||(()=>{}))();visit(id);
+  const eb=$('endb');if(eb){eb.onclick=()=>$('back').click();setTimeout(hearts,400)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b){e.preventDefault();openApp(b.dataset.app)}});
+$('back').onclick=()=>{sheet.classList.remove('on');$('sbar').classList.remove('dark')};
+
+/* ---------- photos data ---------- */
+const IM=f=>'img/'+(f.includes('.')?f:f+'.jpg');   // name without extension = .jpg
+const PH=[['gold','the day I said yes'],['sofa','us, officially'],['rings','ring check'],['park','under the city lights'],['red','my favourite selfie'],['cat','cuddle time'],['trophy','partners in winning'],['cafe','birthdays taste better with you'],['white','my safe place'],['bench','talks that never end'],['pink','you make me blush'],['night','my favourite shoulder'],['green','shy smile, full heart'],['seaside','by the sea'],['gazebo','that garden night'],['statue','tourists for a day'],['thumbs','approved'],['hands','never letting go'],['heart2','my heart, your hands'],['myday','my day'],['sky','blue skies with you'],['cheek','your hand, my favourite place'],['kiss','shy and in love'],['mirror','mirror, mirror'],['park2','evening walks'],['collage','our little secret'],['heart','together always'],['engage','blushing together'],['selfie','walking hand in hand'],['tag','birthday dessert date'],['wall','that elegant night'],['shy.webp','caught you smiling'],['blue.webp','your face in my hand'],['hush.webp','coffee nights with you'],['hushcup.webp','one cup, two hands'],['cakedate.webp','cake, coffee and your hand'],['coffeeheart.webp','love, with two sugars'],['fam1','peace from the whole crew'],['fam2','our people'],['fam3','family giggles']];
+
+/* ---------- app renderers ---------- */
+const R={},X={};
+
+R.notes=()=>`<style>
+.pl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pl li{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 3px 10px rgba(61,36,24,.08)}
+.pl b{font-family:Caveat,cursive;font-size:38px;line-height:1;color:var(--red);width:28px;text-align:center}
+.pl small{display:block;color:var(--soft)}
+.pin{width:70%;margin:22px auto 0;transform:rotate(-3deg);background:#fff;padding:8px 8px 30px;box-shadow:0 8px 20px rgba(0,0,0,.15);position:relative}
+.pin img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%;display:block}
+.pin span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:22px}
+</style>
+<div class="pad"><h2 class="hand" style="font-size:40px;margin:0 0 14px;text-align:center">What are we gonna do?</h2>
+<ol class="pl">
+<li><b>1</b><div>Get ready and look handsome<small>12:00 PM sharp</small></div></li>
+<li><b>2</b><div>Pick up your princess</div></li>
+<li><b>3</b><div>Escape to a quiet place we love<small>far away, calm, just the two of us</small></div></li>
+<li><b>4</b><div>Lunch, laughs &amp; taking pictures</div></li>
+<li><b>5</b><div>Gift reveal</div></li>
+</ol>
+<div class="pin"><img src="img/statue.jpg" alt="" style="object-position:center 30%"><span>ready for our day out</span></div>
+<p class="qt">every plan is better when it ends with you</p></div>`;
+
+R.maps=()=>`<style>
+.mapw{position:relative;height:420px;overflow:hidden;background:#efe8da}
+.mapw>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.me{position:absolute;left:22%;top:78%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#3b82c4;border:3px solid #fff;box-shadow:0 0 0 0 rgba(59,130,196,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(59,130,196,0)}100%{box-shadow:0 0 0 0 rgba(59,130,196,0)}}
+.mel{position:absolute;left:22%;top:78%;transform:translate(-50%,14px);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap}
+.fog{position:absolute;left:74%;top:30%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);background:radial-gradient(rgba(239,232,218,.75),rgba(239,232,218,.25) 70%,transparent 72%)}
+.pinm{position:absolute;left:74%;top:30%;transform:translate(-50%,-100%);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-112%)}}
+.cls{position:absolute;left:74%;top:30%;transform:translate(-50%,14px) rotate(-6deg);border:3px solid var(--red);color:var(--red);font-weight:800;font-size:13px;letter-spacing:.1em;padding:3px 10px;border-radius:6px;background:rgba(251,246,236,.9)}
+.srch{position:absolute;top:12px;left:12px;right:12px;background:#fff;border-radius:14px;padding:11px 14px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;gap:10px;align-items:center;font-size:15px;color:var(--soft)}
+.srch b{color:var(--ink)}
+.dir{position:relative;margin-top:-26px;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px 6px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.dir .hd{width:40px;height:5px;border-radius:3px;background:#e0d3bd;margin:0 auto 12px}
+.dir h2{margin:0;font-size:22px}
+.dir .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.dir .meta div{background:var(--cream);border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:17px}
+.dir .meta small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.dir .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lockm{margin:6px 0 8px;background:var(--choc);color:#fff;border-radius:18px;padding:14px;text-align:center}
+.lockm b{display:block;font-size:16px}.lockm small{opacity:.8}
+.lockm .cd2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.lockm .cd2 div{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 0;font-weight:800;font-size:19px}
+.lockm .cd2 small{display:block;font-size:11px;font-weight:500}
+.lockm button{min-height:44px;width:100%;border-radius:12px;background:#fff;color:var(--choc);font-weight:700}
+.lockm button:disabled{opacity:.45}
+.lockm .pl{background:#fff;color:var(--ink);border-radius:14px;padding:14px;margin-top:8px;animation:pop .5s ease-out}
+.lockm .pl .nm{font-family:Caveat,cursive;font-size:38px;color:var(--red);line-height:1}
+.mapw.open .fog,.mapw.open .cls{opacity:0;transition:opacity .8s}
+.msgx{min-height:1.4em;text-align:center;color:var(--red);font-weight:600;margin:10px 0 0}
+.hints{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.hints li{background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;display:flex;gap:10px;align-items:center}
+.hints li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.hints li.lock{background:transparent;border:2px dashed #e0d3bd;color:var(--soft)}
+.hints li.lock i{background:#e0d3bd}
+</style>
+<div class="mapw" id="mapw">
+<svg viewBox="0 0 390 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 0 H390 V92 C330 118 290 80 230 104 S120 130 60 108 S10 110 0 116Z" fill="#a9d0da"/>
+<path d="M0 0 H390 V70 C330 92 290 58 230 80 S120 104 60 86 S10 90 0 94Z" fill="#bfdde5"/>
+<path d="M0 118 C10 112 60 110 60 110 S120 132 230 106 S330 120 390 94" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M0 118 C10 112 60 110 60 110 S120 132 230 106 S330 120 390 94" fill="none" stroke="#f3c58a" stroke-width="6"/>
+<g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M40 140 L70 420"/><path d="M150 128 L170 420"/><path d="M260 112 L250 420"/><path d="M350 100 L370 420"/><path d="M0 220 C120 210 260 230 390 200"/><path d="M0 320 C140 300 260 330 390 300"/></g>
+<g fill="#e3d9c6"><rect x="80" y="150" width="56" height="50" rx="8"/><rect x="180" y="146" width="62" height="56" rx="8"/><rect x="80" y="240" width="56" height="62" rx="8"/><rect x="272" y="230" width="62" height="56" rx="8"/><rect x="180" y="340" width="56" height="60" rx="8"/></g>
+<path d="M270 140 q30-10 60 4 q14 30-10 46 q-40 10-56-12 q-8-22 6-38z" fill="#c9dcb6"/>
+<path d="M186 240 q30-14 62 0 q10 26-8 40 q-36 10-54-8 q-8-18 0-32z" fill="#c9dcb6"/>
+<path d="M86 328 C110 280 120 250 168 230 S250 200 262 160 S280 130 289 126" fill="none" stroke="#b3302a" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+</svg>
+<div class="srch" id="srch"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6" fill="none" stroke="#8a7364" stroke-width="2.4"/><path d="M13 13l5 5" stroke="#8a7364" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>A quiet place we love, far from everyone</b></span></div>
+<div class="me"></div><div class="mel">you</div>
+<div class="fog"></div>
+<svg class="pinm" width="46" height="60" viewBox="0 0 46 60"><path d="M23 58C8 38 2 30 2 21a21 21 0 0 1 42 0c0 9-6 17-21 37z" fill="#b3302a"/><path d="M23 30c-4-3-8-6-8-9.5a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.5-4 6.5-8 9.5z" fill="#fff"/></svg>
+<div class="cls">CLASSIFIED</div>
+</div>
+<div class="dir"><div class="hd"></div>
+<h2>Route to the surprise</h2>
+<div class="meta"><div>30 Jan<small>arrive</small></div><div>12:00<small>pick-up</small></div><div>?? km<small>distance</small></div></div>
+<div class="acts"><button class="btn" id="mgo">Start route</button><button class="btn ghost" id="hbtn">Get a hint</button></div>
+<p class="msgx" id="mmsg"></p>
+<div class="lockm" id="lockm"></div>
+</div>
+<div class="pad" style="padding-top:8px">
+<ul class="hints" id="hints"></ul>
+<form id="gform" style="display:grid;gap:8px;margin-top:6px"><input id="gin" maxlength="80" placeholder="where do you think we're going?" aria-label="Your guess"><button class="btn">lock my guess</button></form>
+<p class="saved" id="psaved"></p><p class="qt">anywhere is the right place, as long as it's with you</p></div>`;
+X.maps=()=>{
+ const H=["It's a place we both love","Calm and quiet — no crowds, no noise","A little far away, so it feels like just us","You'll find out on 30 January"];
+ const R2=["Route locked. Your driver today is Noury.","Navigation disabled until 30 January, 12:00.","Recalculating… nope, still a surprise."];
+ let n=0,r=0;const hl=$('hints'),hb=$('hbtn');
+ const d=()=>{hl.innerHTML=H.map((h,i)=>i<n?`<li><i>${i+1}</i>${h}</li>`:`<li class="lock"><i>${i+1}</i>hint ${i+1} is hidden</li>`).join('');if(n>=H.length){hb.disabled=true;hb.textContent='no more hints'}};
+ hb.onclick=()=>{if(n<H.length){n++;d()}};d();
+ $('mgo').onclick=()=>{$('mmsg').textContent=R2[r++%R2.length]};
+ const show=g=>{$('psaved').textContent=g?'your guess: “'+g+'” — screenshot it for Noury!':''};
+ show(store.get('hb-guess')||'');
+ $('gform').onsubmit=e=>{e.preventDefault();const g=$('gin').value.trim();if(!g)return;store.set('hb-guess',g);show(g);$('gin').value=''};
+ const lm=$('lockm');
+ const reveal=()=>{lm.innerHTML=`<b>Destination unlocked</b><small>scratch the card to see where we're going</small><div class="scr2" id="sm"></div>`;
+  scratch($('sm'),`<div class="pl" style="margin:0"><div class="nm"></div><div class="ar2"></div><p style="margin:8px 0 0">our quiet place, just the two of us</p></div>`,()=>{$('mapw').classList.add('open');$('srch').querySelector('b').textContent=PLACE+' \u00b7 '+PLACE_AREA;hearts()});
+  lm.querySelector('.nm').textContent=PLACE;lm.querySelector('.ar2').textContent=PLACE_AREA};
+ const T=()=>OPEN_AT-new Date();
+ if(T()<=0){reveal();return}
+ lm.innerHTML=`<b>The place is locked</b><small>revealed 30 January at 12:00</small><div class="cd2" id="cdm"></div><button id="openm" ${isPrev()?'':'disabled'}>${isPrev()?'preview: reveal the place':'reveal the place'}</button>`;
+ const tk=()=>{const c=$('cdm');if(!c)return clearInterval(iv);let d=Math.max(0,T());if(d===0){clearInterval(iv);return reveal()}c.innerHTML=[[86400000,'days'],[3600000,'hours'],[60000,'mins'],[1000,'secs']].map(([m,l])=>{const v=Math.floor(d/m);d-=v*m;return `<div>${v}<small>${l}</small></div>`}).join('')};
+ const iv=setInterval(tk,1000);tk();
+ $('openm').onclick=()=>{if(isPrev()||T()<=0)reveal()};
+};
+
+R.photos=()=>`<style>
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.pg button img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%}
+.lb{position:absolute;inset:0;z-index:9;background:rgba(20,10,6,.94);display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.lb.on{display:flex}
+.lb .pol{background:#fff;padding:10px 10px 0;width:min(100%,340px);transform:rotate(-2deg)}
+.lb .pol img{width:100%;max-height:60dvh;object-fit:cover;display:block}
+.lb .pol p{margin:0;padding:10px 4px 14px;font-family:Caveat,cursive;font-size:28px;text-align:center}
+.lb .nav{display:flex;gap:12px;margin-top:20px}
+.lb .nav button{min-height:44px;min-width:88px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+</style>
+<div class="pad" style="padding:14px 14px 6px"><h2 style="margin:0;font-size:24px">Memories</h2><p style="margin:2px 0 0;color:var(--soft)">${PH.length} photos · all of them with you</p></div>
+<div class="pg">${PH.map(([f,c],i)=>`<button data-i="${i}" aria-label="${esc(c)}"><img src="${IM(f)}" alt="${esc(c)}" loading="lazy"></button>`).join('')}</div>
+<p class="qt" style="padding:0 18px 40px">I'd choose you in every photo, every place, every year</p>
+<div class="lb" id="lb"><div class="pol"><img id="lbi" alt=""><p id="lbc"></p></div><p id="lbm" style="color:#f3c58a;margin:12px 0 0;min-height:1.3em"></p><div class="nav"><button id="lbp">‹ prev</button><button id="lbx">close</button><button id="lbn">next ›</button></div></div>`;
+X.photos=()=>{
+ let k=0;const lb=$('lb');sheet.appendChild(lb);
+ let au=null;const stop=()=>{if(au){au.pause();au=null}$('lbm').textContent=''};
+ const sh=i=>{k=(i+PH.length)%PH.length;$('lbi').src=IM(PH[k][0]);$('lbc').textContent=PH[k][1];lb.classList.add('on');
+  stop();const f=PH[k][0].replace(/\.\w+$/,'');const a=new Audio();au=a;pauseMusic();
+  const tmp='audio/tmp'+(k%6+1)+'.wav',list=[...(SONG[f]?['audio/'+SONG[f]]:[]),'audio/'+f+'.mp3','audio/'+f+'.m4a',tmp];
+  const t0=sec(START[f]);a.addEventListener('loadedmetadata',()=>{if(!a.src.endsWith('.wav')&&t0)a.currentTime=t0});
+  playFirst(a,list).then(()=>{if(au===a)$('lbm').textContent=a.src.endsWith('.wav')?'♪ a little tune (our song coming soon)':'♪ playing our song'}).catch(()=>{if(au===a)$('lbm').textContent='♪ tap the photo to play'});
+  a.ontimeupdate=()=>{if(a.currentTime>(a.src.endsWith('.wav')?0:t0)+30)a.pause()}};
+ document.querySelectorAll('.pg button').forEach(b=>b.onclick=()=>sh(+b.dataset.i));
+ $('lbp').onclick=()=>sh(k-1);$('lbn').onclick=()=>sh(k+1);$('lbx').onclick=()=>{stop();lb.classList.remove('on')};$('lbi').onclick=()=>{if(au)au.play().catch(()=>{})};
+};
+$('back').addEventListener('click',()=>{if(endCall)endCall();const lb=$('lb');if(lb)lb.remove();const lt=$('letter');if(lt)lt.remove()});
+
+R.flight=()=>`<style>
+.env{position:relative;height:250px;margin:6px auto 0;width:min(100%,330px);perspective:900px;cursor:pointer}
+.env .back{position:absolute;inset:60px 0 0;background:#b98a5a;border-radius:10px}
+.env .card{position:absolute;left:14px;right:14px;top:70px;height:170px;background:#fbf6ec;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .9s cubic-bezier(.3,.8,.2,1) .35s,opacity .2s .3s;display:grid;place-items:center;text-align:center;padding:10px}
+.env .card b{font-family:Caveat,cursive;font-size:34px;line-height:1;color:var(--choc)}
+.env .front{position:absolute;inset:60px 0 0;border-radius:10px;background:linear-gradient(to top right,#d6ab78 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#cfa16c 50%,transparent 50%) right/50% 100% no-repeat;z-index:2;pointer-events:none}
+.env .flap{position:absolute;left:0;right:0;top:60px;height:120px;background:linear-gradient(to bottom right,#c99a62 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,#c4935a 50%,transparent 50%) right/50% 100% no-repeat;transform-origin:top;transition:transform .5s;z-index:3}
+.env .seal{position:absolute;left:50%;top:150px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d0453d,#8f1f19);box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:4;display:grid;place-items:center;transition:opacity .3s}
+.env .to{position:absolute;left:0;right:0;bottom:12px;text-align:center;z-index:4;font-family:Caveat,cursive;font-size:24px;color:#5a3a22;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal,.env.open .to{opacity:0}
+.env .card{opacity:0}.env.open .card{opacity:1;transform:translateY(-70px)}
+.tapme{text-align:center;color:var(--soft);font-size:14px;margin:8px 0 0}
+.ivc{margin-top:18px;background:#fbf6ec;border-radius:8px;box-shadow:0 10px 28px rgba(61,36,24,.16);overflow:hidden;text-align:center;padding:0 20px 22px;position:relative;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.ivc.on{opacity:1;transform:none}
+.ivc .bunt{display:block;width:112%;margin:0 -6%}
+.ivc h2{font-family:Caveat,cursive;font-size:46px;line-height:1;margin:2px 0 0}
+.ivc .sub{margin:4px 0 0;font-size:15px;letter-spacing:.08em;color:var(--choc2)}
+.ivc .arc{display:block;width:100%;height:auto}
+.ivc .ph{width:54%;aspect-ratio:1;margin:-4px auto 0;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.ivc .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 6px}
+.cd div{background:var(--choc);color:#fff;border-radius:12px;padding:8px 0;font-weight:800;font-size:22px;line-height:1.1}
+.cd small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.dt{text-align:start;margin-top:10px}
+.dt .r{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #efe6d6;font-size:15px}
+.dt .r i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--red);flex:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dt s{text-decoration:none;filter:blur(5px);user-select:none}
+.rsvp{position:relative;margin-top:14px}
+.stampx{position:absolute;right:-6px;top:-20px;border:3px solid var(--red);color:var(--red);font-weight:800;font-size:14px;padding:4px 10px;border-radius:6px;transform:rotate(10deg) scale(1.6);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.5,1);background:rgba(251,246,236,.92);pointer-events:none}
+.stampx.on{opacity:1;transform:rotate(10deg) scale(1)}
+.ivc .ar{font-size:19px;color:var(--red);margin:14px 0 0}
+</style>
+<div class="pad">
+<div class="env" id="env" role="button" aria-label="Open the envelope">
+  <div class="back"></div>
+  <div class="card"><div><b>you're invited</b><br><span style="color:var(--soft);font-size:14px">keep scrolling, Habibii</span></div></div>
+  <div class="front"></div><div class="flap"></div>
+  <div class="seal"><svg width="24" height="22" viewBox="0 0 32 30"><path d="M16 28C8 22 2 17 2 11a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 6-6 11-14 17z" fill="#f3c9c4"/></svg></div>
+  <div class="to">for Hamoudy</div>
+</div>
+<p class="tapme" id="tapme">tap the envelope to open</p>
+<div class="ivc" id="ivc">
+<svg class="bunt" viewBox="0 0 500 90" aria-hidden="true"><path d="M0 12 Q250 46 500 12" fill="none" stroke="#8a9b6e" stroke-width="3"/>${['#d9c3a0','#e8a7a0','#b9c6a6','#b3302a','#d9c3a0','#e8a7a0','#b9c6a6','#d9c3a0','#e8a7a0'].map((c,i)=>{const x=25+i*56.25,t=x/500,y=12+136*t*(1-t);return `<path d="M${x-22} ${y} L${x+22} ${y} L${x} ${y+48}Z" fill="${c}"/>`}).join('')}</svg>
+<h2>Dear Hamoudy</h2>
+<p class="sub">you are invited to celebrate</p>
+<svg class="arc" viewBox="0 0 400 100" aria-label="Your Birthday"><path id="arcp" d="M30 95 Q200 -10 370 95" fill="none"/><text style="font:700 46px Caveat,cursive;fill:#3d2418"><textPath href="#arcp" startOffset="50%" text-anchor="middle">Your Birthday</textPath></text></svg>
+<div class="ph"><img src="img/heart.jpg" alt="Noury and Hamoudy making a heart" style="object-position:center 40%"></div>
+<div class="cd" id="cd"></div>
+<div class="dt">
+<div class="r"><i>30</i><div><b>Saturday, 30 January</b><br>12:00 PM — get ready &amp; look handsome</div></div>
+<div class="r"><i>?</i><div><b>A quiet place we love</b><br>far from the noise, just us · <s>top secret place</s></div></div>
+<div class="r"><i>♥</i><div><b>Just you and me</b><br>dress code: the cute version of you</div></div>
+</div>
+<div class="rsvp"><button class="btn" id="rsvp">RSVP: I'll be there</button><span class="stampx" id="stampx">OBVIOUSLY YES</span></div>
+<p class="ar">مكان نفسنا نروحه سوا… والباقي مفاجأة</p>
+</div>
+<p class="qt">another year of you, my favourite person</p></div>`;
+X.flight=()=>{
+ const env=$('env'),ivc=$('ivc');
+ const open=()=>{env.classList.add('open');$('tapme').textContent='';setTimeout(()=>ivc.classList.add('on'),700)};
+ env.onclick=open;
+ const T=new Date(2027,0,30,12,0,0);
+ const tick=()=>{if(!$('cd'))return clearInterval(iv);let d=Math.max(0,T-new Date());const u=[[86400000,'days'],[3600000,'hours'],[60000,'mins'],[1000,'secs']].map(([m,l])=>{const v=Math.floor(d/m);d-=v*m;return `<div>${v}<small>${l}</small></div>`});$('cd').innerHTML=u.join('')};
+ const iv=setInterval(tick,1000);tick();
+ if(store.get('hb-rsvp'))$('stampx').classList.add('on');
+ $('rsvp').onclick=()=>{$('stampx').classList.add('on');store.set('hb-rsvp','1')};
+};
+
+R.reasons=()=>`<style>
+.rs{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rcard{position:relative;width:100%;min-height:260px;margin-top:14px;border-radius:24px;background:linear-gradient(160deg,#fff,#fbeee9);box-shadow:0 10px 26px rgba(61,36,24,.14);display:grid;place-items:center;padding:30px 24px;cursor:pointer;border:0}
+.rcard .n{position:absolute;top:14px;left:18px;font-weight:800;color:var(--red);font-size:14px}
+.rcard p{margin:0;font-family:Caveat,cursive;font-size:34px;line-height:1.15;color:var(--choc);animation:pop .4s ease-out}
+.rcard .tp{position:absolute;bottom:12px;left:0;right:0;font-size:13px;color:var(--soft)}
+.rdots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:14px}
+.rdots i{width:8px;height:8px;border-radius:50%;background:#e6d6c4}.rdots i.on{background:var(--red)}
+</style>
+<div class="pad rs"><h2 class="hand" style="font-size:42px;margin:0;color:var(--red)">Reasons I love you</h2><p style="margin:0;color:var(--soft)">tap the card for the next one</p>
+<button class="rcard" id="rcard"><span class="n" id="rn"></span><p id="rt"></p><span class="tp">tap</span></button>
+<div class="rdots" id="rdots"></div>
+<p class="qt ar">وكل يوم بلاقي سبب جديد</p></div>`;
+X.reasons=()=>{
+ const RS=["the way you smile when you see me","you make every place feel like home","you listen, really listen","you're calm when I'm not","your laugh is my favourite sound","you always make sure I got home safe","you make the boring days fun","you believe in me more than I do","you're my best friend first","because you're you"];
+ let k=0;const sh=()=>{$('rn').textContent=`#${k+1} of ${RS.length}`;const p=$('rt');p.textContent=RS[k];p.style.animation='none';void p.offsetWidth;p.style.animation='';$('rdots').innerHTML=RS.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')};
+ $('rcard').onclick=()=>{k=(k+1)%RS.length;sh();if(k===RS.length-1)hearts()};sh();
+};
+
+R.openwhen=()=>`<style>
+.ow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.owc{position:relative;aspect-ratio:4/3;border-radius:10px;background:#e6cfa8;box-shadow:0 6px 14px rgba(61,36,24,.15);overflow:hidden;text-align:center;font:inherit;color:var(--choc);padding:0}
+.owc::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(to bottom right,#d8bc90 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,#d2b386 50%,transparent 50%) right/50% 100% no-repeat}
+.owc span{position:absolute;left:8px;right:8px;bottom:10px;font-family:Caveat,cursive;font-size:22px;line-height:1}
+.owc i{position:absolute;left:50%;top:46%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d0453d,#8f1f19);box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.owc.read{opacity:.75}.owc.read i{background:#c9b49a}
+.letter{position:absolute;inset:0;z-index:9;background:rgba(30,18,12,.6);display:none;align-items:center;justify-content:center;padding:22px}
+.letter.on{display:flex}
+.paper{width:100%;max-width:340px;background:#fbf6ec;border-radius:6px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:pop .4s ease-out;background-image:repeating-linear-gradient(transparent 0 31px,#efe2cf 31px 32px)}
+.paper h3{margin:0 0 10px;font-family:Caveat,cursive;font-size:30px;color:var(--red)}
+.paper p{margin:0;font-family:Caveat,cursive;font-size:24px;line-height:32px;color:var(--choc)}
+.paper .sg{text-align:end;margin-top:12px}
+.paper button{margin-top:16px}
+</style>
+<div class="pad"><h2 class="hand" style="font-size:40px;margin:0;text-align:center;color:var(--red)">Open when…</h2><p style="margin:0;text-align:center;color:var(--soft)">letters for the days I'm not next to you</p>
+<div class="ow" id="ow"></div><p class="qt">keep these, and open one whenever you need me</p></div>
+<div class="letter" id="letter"><div class="paper"><h3 id="lt"></h3><p id="lb2"></p><p class="sg">— your Noury</p><button class="btn" id="lclose">fold it back</button></div></div>`;
+X.openwhen=()=>{
+ const OW=[["you miss me","Close your eyes for a second. I'm probably missing you too, right now. Call me — I'll pick up."],["you're stressed","Breathe. You've handled harder things, and I'm proud of you every single time. One step at a time, Habibii."],["you can't sleep","Remember our quiet place? Picture it. Me next to you, no noise, no rush. Goodnight, my love."],["we had a fight","I still choose you. Even now. Come talk to me — we're a team, remember?"],["you need a laugh","Remember that face you make when I blush? Yes, that one. You're smiling now, admit it."],["it's your birthday","Happy birthday to my favourite person. Thank you for being born — my life is better because you're in it."]];
+ const seen=JSON.parse(store.get('hb-ow')||'[]');
+ const draw=()=>{$('ow').innerHTML=OW.map(([t],i)=>`<button class="owc${seen.includes(i)?' read':''}" data-i="${i}"><i></i><span>open when ${t}</span></button>`).join('')};
+ draw();const lt=$('letter');sheet.appendChild(lt);
+ $('ow').onclick=e=>{const b=e.target.closest('.owc');if(!b)return;const i=+b.dataset.i;$('lt').textContent='Open when '+OW[i][0];$('lb2').textContent=OW[i][1];lt.classList.add('on');if(!seen.includes(i)){seen.push(i);store.set('hb-ow',JSON.stringify(seen));draw()}};
+ $('lclose').onclick=()=>lt.classList.remove('on');
+};
+
+R.gift=()=>`<style>
+.gw{display:flex;flex-direction:column;align-items:center;text-align:center}
+.bagw{position:relative;width:min(86%,320px);margin-top:10px}
+.bagw svg{display:block;width:100%;height:auto}
+.bagw.shake{animation:shk .5s}
+@keyframes shk{20%{transform:rotate(-5deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.tagp{position:absolute;left:31%;top:42%;width:42%;background:#fff;padding:6px 6px 24px;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:rotate(-5deg)}
+.tagp::before,.tagp::after{content:"";position:absolute;width:44px;height:16px;background:rgba(232,167,160,.8);top:-7px}
+.tagp::before{left:-12px;transform:rotate(-35deg)}.tagp::after{right:-12px;transform:rotate(35deg);background:rgba(201,154,82,.75)}
+.tagp img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%}
+.tagp i{position:absolute;bottom:2px;left:0;right:0;font-style:normal;font-family:Caveat,cursive;font-size:19px}
+.bub{min-height:4em;display:grid;place-items:center;margin-top:12px;width:100%}
+.bub p{margin:0;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 4px 12px rgba(0,0,0,.08);font-size:18px;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.lockg{width:100%;margin-top:18px;background:var(--choc);color:#fff;border-radius:20px;padding:16px}
+.lockg b{display:block;font-size:17px}.lockg small{opacity:.8}
+.lockg .cd2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.lockg .cd2 div{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 0;font-weight:800;font-size:20px}
+.lockg .cd2 small{display:block;font-size:11px;font-weight:500}
+.lockg button{min-height:46px;width:100%;border-radius:12px;background:#fff;color:var(--choc);font-weight:700}
+.lockg button:disabled{opacity:.45}
+.reveal{margin-top:14px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;animation:pop .5s ease-out}
+.reveal .its{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.reveal .its div{background:var(--cream);border-radius:14px;padding:12px 8px;font-weight:700}
+.reveal svg{display:block;margin:0 auto 6px}
+</style>
+<div class="pad gw"><h2 class="hand" style="font-size:44px;margin:0;color:var(--red)">Guess the gift</h2><p style="margin:0;color:var(--soft)">tap the bag… if you dare</p>
+<button class="bagw" id="bag" aria-label="Tap the gift bag"><svg viewBox="0 0 300 330" aria-hidden="true">
+<ellipse cx="160" cy="318" rx="120" ry="10" fill="rgba(0,0,0,.12)"/>
+<path d="M118 96 C118 40 202 40 202 96" fill="none" stroke="#6b4330" stroke-width="9" stroke-linecap="round"/>
+<path d="M60 92 H260 L276 312 H44Z" fill="#d9c3a0"/><path d="M260 92 L276 312 H240 L232 92Z" fill="#c9ae86"/>
+<path d="M60 92 H260 V116 H60Z" fill="#6b4330"/>
+<g fill="#b3302a"><path d="M188 118 c-30-34-58-8-26 2z"/><path d="M188 118 c30-34 58-8 26 2z"/><circle cx="188" cy="118" r="9"/></g>
+</svg>
+<span class="tagp"><img src="img/tag.jpg" alt=""><i>for my Habibii</i></span></button>
+<div class="bub" id="bub"></div>
+<form id="gfform" style="display:grid;gap:8px;width:100%"><input id="gfin" maxlength="80" placeholder="so… what do you think it is?" aria-label="Your gift guess"><button class="btn">lock my guess</button></form>
+<p class="saved" id="gsaved"></p>
+<div class="lockg" id="lockg"></div>
+<p class="qt">but honestly… the best gift I ever got is you</p><p class="qt ar">وانت أحلى هدية في عمري</p></div>`;
+X.gift=()=>{
+ const L=["nice try… no peeking until 30 January","shaking it won't make it talk","hint: it's actually two gifts","hint: you'll use both of them every single day","hint: one goes everywhere with you","you're getting warmer… or maybe not","the real gift is me showing up looking this cute","still guessing? good, that's the fun part"];
+ let i=0;const bag=$('bag'),bub=$('bub');
+ bag.onclick=()=>{bag.classList.remove('shake');void bag.offsetWidth;bag.classList.add('shake');bub.innerHTML='';const p=document.createElement('p');p.textContent=L[i++%L.length];bub.appendChild(p)};
+ const show=g=>{$('gsaved').textContent=g?'your gift guess: “'+g+'” — screenshot it for Noury!':''};
+ show(store.get('hb-gift-guess')||'');
+ $('gfform').onsubmit=e=>{e.preventDefault();const g=$('gfin').value.trim();if(!g)return;store.set('hb-gift-guess',g);show(g);$('gfin').value=''};
+ const lg=$('lockg');
+ const reveal=()=>{lg.innerHTML=`<b>It's unlocked!</b><small>scratch the card to open your gift</small><div class="scr2" id="sgf"></div>`;
+ scratch($('sgf'),`<div class="reveal" style="margin:0"><div class="hand" style="font-size:30px;color:var(--red)">surprise, Habibii</div><div class="its">
+ <div><svg width="44" height="64" viewBox="0 0 44 64"><rect x="4" y="2" width="36" height="60" rx="8" fill="#3d2418"/><rect x="10" y="10" width="24" height="5" rx="2" fill="#7ac77a"/><circle cx="22" cy="48" r="4" fill="#c99a52"/></svg>${U('r5WYiBicld3bwBSY')}<br><small style="font-weight:500;color:var(--soft)">${U('=QXdvBib1JHIyVmdl5GI19Weg82c')}</small></div>
+ <div><svg width="64" height="64" viewBox="0 0 64 64"><path d="M14 10a8 8 0 0 1 8 8v8a8 8 0 0 1-6 7.7V54a4 4 0 0 1-8 0V18a8 8 0 0 1 6-8z" fill="#f4f1ec" stroke="#3d2418" stroke-width="2"/><path d="M50 10a8 8 0 0 0-8 8v8a8 8 0 0 0 6 7.7V54a4 4 0 0 0 8 0V18a8 8 0 0 0-6-8z" fill="#f4f1ec" stroke="#3d2418" stroke-width="2"/></svg>${U('==wckVnYyFWZgM3clxWZyl2d')}<br><small style="font-weight:500;color:var(--soft)">${U('vdGI19WegIXZ2Vmclh2dgwycn52bzBic19GIy9mZ')}</small></div>
+ </div><p style="margin:0">Happy birthday, Habibii.</p></div>`,()=>hearts())};
+ const T=()=>OPEN_AT-new Date();
+ if(T()<=0){reveal();return}
+ lg.innerHTML=`<b>The real gift is locked</b><small>opens 30 January at 12:00</small><div class="cd2" id="cd2"></div><button id="openg" ${isPrev()?'':'disabled'}>${isPrev()?'preview: open it':'open the gift'}</button>`;
+ const tk=()=>{const c=$('cd2');if(!c)return clearInterval(iv);let d=Math.max(0,T());if(d===0){clearInterval(iv);return reveal()}c.innerHTML=[[86400000,'days'],[3600000,'hours'],[60000,'mins'],[1000,'secs']].map(([m,l])=>{const v=Math.floor(d/m);d-=v*m;return `<div>${v}<small>${l}</small></div>`}).join('')};
+ const iv=setInterval(tk,1000);tk();
+ $('openg').onclick=()=>{if(isPrev()||T()<=0)reveal()};
+};
+
+R.msg=()=>`<style>
+.chat{padding:16px 14px 40px;display:flex;flex-direction:column;gap:8px}
+.chat .day{align-self:center;font-size:12px;color:var(--soft);margin-bottom:6px}
+.b{max-width:80%;padding:10px 14px;border-radius:20px;font-size:16px;animation:pop .3s ease-out}
+.b.in{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.b.out{align-self:flex-end;background:var(--choc);color:#fff;border-bottom-right-radius:6px}
+.b.ar{font-family:"Aref Ruqaa",serif;font-size:20px;direction:rtl}
+.b.img{padding:4px;background:#fff}.b.img img{display:block;width:200px;border-radius:16px}
+.typing{align-self:flex-start;background:#fff;border-radius:20px;padding:12px 16px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:tb 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tb{50%{opacity:.3;transform:translateY(-3px)}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@keyframes wv{to{transform:scaleY(.4)}}
+.call{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;padding:96px 24px 56px;color:#fff;background:linear-gradient(rgba(20,10,6,.6),rgba(20,10,6,.88)),url(img/pink.jpg) center/cover;animation:cin .4s ease-out}
+@keyframes cin{from{opacity:0;transform:translateY(24px)}}
+.call .av{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.75);margin-bottom:18px}
+.call.ring .av{animation:rgp 1.4s ease-out infinite}
+@keyframes rgp{0%{box-shadow:0 0 0 0 rgba(246,239,228,.55)}100%{box-shadow:0 0 0 28px rgba(246,239,228,0)}}
+.call h2{margin:0;font-family:"Aref Ruqaa",serif;font-size:32px;direction:rtl;text-align:center}
+.call .st{margin:4px 0 0;font-size:16px;opacity:.85;font-variant-numeric:tabular-nums}
+.call .jk{min-height:1.4em;margin:14px 0 0;color:#f3c58a;font-weight:600;text-align:center}
+.call .wv2{display:flex;gap:4px;height:40px;align-items:center;margin-top:24px;opacity:0;transition:opacity .4s}
+.call.live .wv2{opacity:1}
+.call .wv2 i{width:5px;height:100%;border-radius:3px;background:#f3c58a;animation:wv .7s ease-in-out infinite alternate}
+.call .cb{margin-top:auto;display:flex;gap:72px}
+.call .cb button{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
+.call .cb small{display:block;text-align:center;margin-top:8px;font-size:13px}
+.call .no{background:#d9463e}.call .no svg{transform:rotate(135deg)}
+.call .yes{background:#3fae5a;animation:nu 1.2s ease-in-out infinite}
+.b.cl{display:flex;align-items:center;gap:10px;min-width:220px}
+.b.cl>i{width:36px;height:36px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none}
+.b.cl small{display:block;color:var(--soft);font-size:12px}
+.b.cl button{margin-inline-start:auto;color:var(--red);font-weight:700;min-height:44px;padding:0 4px}
+</style><div class="chat" id="chat"><div class="day">حرم الحاج أحمد · today 12:00</div></div>`;
+X.msg=()=>{
+ const M=[['in','Happy birthday Habibii'],['in',"I've been planning this for weeks and almost told you twice"],['ar','معاك كل يوم عيد'],['img','night'],['in',"you're my favourite person, my safe place and my best friend"],['ar','لقد اخترتك صديقًا وحبيبًا لعمري'],['call',''],['in','now go open the other apps… and get ready, 12:00 sharp']];
+ const ch=$('chat');let k=0;
+ /* incoming call (replaces the voice note): plays audio/voice.wav when he answers */
+ const CALLER='حرم الحاج أحمد', NOPE=["nope, you can't decline Noury","try again, Habibii… the green one"];
+ const ph=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="${c}"/></svg>`;
+ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const call=done=>{
+  if(endCall)endCall();
+  const c=document.createElement('div');c.className='call ring';
+  c.innerHTML=`<img class="av" src="img/tag.jpg" alt=""><h2></h2><p class="st">calling you…</p><p class="jk"></p><div class="wv2">${Array.from({length:14},(_,i)=>`<i style="animation-delay:${(i%5)*.12}s"></i>`).join('')}</div><div class="cb"><div><button class="no" aria-label="Decline">${ph(30,'#fff')}</button><small>Decline</small></div><div><button class="yes" aria-label="Accept">${ph(30,'#fff')}</button><small>Accept</small></div></div>`;
+  c.querySelector('h2').textContent=CALLER;sheet.appendChild(c);
+  const st=c.querySelector('.st'),jk=c.querySelector('.jk'),no=c.querySelector('.no'),yes=c.querySelector('.yes');
+  const ring=new Audio('audio/ring.wav');ring.loop=true;pauseMusic();ring.play().catch(()=>{});
+  const vo=new Audio();let nos=0,t0=0,iv=null;   // plays audio/voice.mp3 (your recording), or the placeholder chime
+  const stop=()=>{ring.pause();vo.pause();clearInterval(iv);c.remove();endCall=null};
+  const close=txt=>{stop();done(txt)};endCall=stop;
+  no.onclick=()=>{if(c.classList.contains('live')){close('Voice call · '+fmt((Date.now()-t0)/1000));return}
+   if(nos<NOPE.length){jk.textContent=NOPE[nos++]}else close('Missed call')};
+  yes.onclick=()=>{ring.pause();c.classList.replace('ring','live');yes.parentElement.remove();no.setAttribute('aria-label','End call');no.nextElementSibling.textContent='End';jk.textContent='';
+   t0=Date.now();st.textContent='0:00';iv=setInterval(()=>{st.textContent=fmt((Date.now()-t0)/1000)},500);
+   playFirst(vo,['audio/voice.mp3','audio/voice.m4a','audio/voice.wav']).catch(()=>{jk.textContent='no sound? tap End'});
+   vo.onended=()=>{clearInterval(iv);st.textContent='call ended';setTimeout(()=>close('Voice call · '+fmt(vo.duration||0)),900)}};
+ };
+ const callB=txt=>{const b=document.createElement('div');b.className='b in cl';
+  const paint=t=>{const m=t==='Missed call';b.innerHTML=`<i>${ph(18,m?'#b3302a':'#3d2418')}</i><div><b></b><small>${m?'from '+CALLER:'with Noury'}</small></div>${m?'<button>Call back</button>':''}`;b.querySelector('b').textContent=t;
+   if(m)b.querySelector('button').onclick=()=>call(paint)};
+  paint(txt);return b};
+ const step=()=>{if(k>=M.length||!ch.isConnected)return;const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';ch.appendChild(t);
+  setTimeout(()=>{if(!ch.isConnected)return;t.remove();const [ty,v]=M[k++];const b=document.createElement('div');
+   if(ty==='call'){call(txt=>{if(!ch.isConnected)return;const cb=callB(txt);ch.appendChild(cb);cb.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(step,900)});return}
+   if(ty==='img'){b.className='b in img';b.innerHTML=`<img src="${IM(v)}" alt="">`}
+   else{b.className='b in'+(ty==='ar'?' ar':'');b.textContent=v}
+   ch.appendChild(b);pingS(.35);b.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(step,700)},900)};
+ step();
+};
+
+/* ---------- Wrapped stories ---------- */
+const S=[
+ {c:1,k:'Noury presents',big:'Hamoudy &amp; Noury<br><em>a love story</em>',sm:'told by the girl who loves you'},
+ {img:'gold',k:'Biggest moment of the year',big:'The day you put a <em>ring</em> on it',sm:'and I said yes, obviously'},
+ {img:'bench',k:'Top location',big:'Next to <em>Noury</em>',sm:'#1 for 12 months in a row'},
+ {img:'pink',k:'Minutes spent making Noury blush',big:'<em>∞</em>',sm:'and counting'},
+ {img:'trophy',k:'Achievement unlocked',big:'Best partner <em>of the year</em>',sm:'no other nominees'},
+ {img:'cafe',k:'Most played sound',big:'Your <em>laugh</em>',sm:'on repeat, every single day'},
+ {img:'rings',k:'Most repeated move',big:'Showing off <em>our rings</em>',sm:'to anyone who would look'},
+ {img:'night',k:'Favourite place to rest',big:'Your <em>shoulder</em>',sm:'better than any pillow in the world'},
+ {img:'thumbs',k:'Review of the year',big:'<em>10/10</em>, would choose you again',sm:'and again, and again'},
+ {img:'kiss',k:'Top secret',big:'You still make me <em>shy</em>',sm:'and I hope you never stop'},
+ {img:'cheek',k:'Most saved quote',big:'لقد اخترتك <em>صديقًا وحبيبًا</em> لعمري',ar:1,sm:'I chose you, as my friend and my love, for life'},
+ {img:'coffeeheart.webp',k:'Favourite date',big:'Coffee with <em>you</em>',sm:'the coffee is just an excuse'},
+ {img:'blue.webp',k:'Safest place',big:'Right <em>here</em>, next to you',sm:'where I always want to be'},
+ {img:'sky',k:'Wish for this year',big:'More <em>us</em>',sm:'more trips, more laughs, more you'},
+ {img:'heart',k:'Next chapter',big:'30 January, <em>12:00 PM</em>',sm:'and many more chapters, together',go:1}
+];
+let si=0,tm=null;const NX=ORDER[ORDER.indexOf('wrapped')+1];   // story's last slide leads to the next step
+function drawS(){
+ $('bars').innerHTML=S.map((_,i)=>`<i class="${i<si?'done':i===si?'run':''}"><b></b></i>`).join('');
+ const s=S[si];
+ $('slides').innerHTML=`<div class="sl${s.c?' cover':''}" style="${s.img?`background-image:url(${IM(s.img)})`:''}${s.pos?';background-position:'+s.pos:''}"><div class="k">${s.k}</div><div class="big${s.ar?' ar':''}">${s.big}</div><div class="sm">${s.sm}</div>${s.go?`<button class="go" id="sgo">Next: ${APPS.find(a=>a[0]===NX)[1]} ›</button>`:''}</div>`;
+ if(s.go)$('sgo').onclick=e=>{e.stopPropagation();closeStory();openApp(NX)};
+ clearTimeout(tm);if(si<S.length-1)tm=setTimeout(()=>{si++;drawS()},5000);
+}
+function openStory(){si=0;$('story').classList.add('on');drawS();visit('wrapped')}
+function closeStory(){clearTimeout(tm);$('story').classList.remove('on')}
+$('sx').onclick=closeStory;
+$('tl').onclick=()=>{si=Math.max(0,si-1);drawS()};
+$('tr').onclick=()=>{if(si<S.length-1){si++;drawS()}else closeStory()};
+}
+</script>
+</body>
+</html>
