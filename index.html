@@ -142,13 +142,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   <style>
   #story{z-index:7;background:#000;opacity:0;pointer-events:none;color:#fff}
   #story.on{opacity:1;pointer-events:auto}
-  .bars{position:absolute;top:50px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
-  .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+  .bars{position:absolute;top:50px;left:10px;right:10px;display:flex;gap:4px;z-index:9}
+  .bars i{flex:1;height:4px;border-radius:2px;background:rgba(31,20,14,.3);overflow:hidden}
   .bars i b{display:block;height:100%;width:0;background:#fff}
   .bars i.done b{width:100%}
   .bars i.run b{animation:fill 5s linear forwards}
   @keyframes fill{to{width:100%}}
-  .sx{position:absolute;top:62px;right:12px;z-index:4;width:44px;height:44px;font-size:28px;color:#fff}
+  .sx{position:absolute;top:62px;right:12px;z-index:9;width:44px;height:44px;font-size:28px;color:#fff;border-radius:50%;background:rgba(31,20,14,.45)}
   .sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 70px;background:var(--choc) center/cover}
   .sl::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,10,6,.85))}
   .sl>*{position:relative}
@@ -161,6 +161,33 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   .sl .go{z-index:5;margin-top:22px;background:#fff;color:var(--choc);font-weight:700;border-radius:999px;min-height:48px;padding:0 24px;align-self:center}
   .tz{position:absolute;top:0;bottom:0;width:35%;z-index:2}
   .tz.l{left:0}.tz.r{right:0;width:65%}
+  /* our film: comic panels, slow camera moves, captions, particles */
+  .fm{position:absolute;inset:0;overflow:hidden;background:#f6d6d4}
+  .fm .bgx{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.6) 0 4deg,transparent 4deg 12deg);animation:fspin 40s linear infinite}
+  .fm::before{content:"";position:absolute;left:0;right:0;top:0;height:110px;z-index:5;pointer-events:none;background:linear-gradient(rgba(31,20,14,.6),transparent)}
+  .fm .dots{position:absolute;inset:0;background:radial-gradient(rgba(179,48,42,.2) 1.5px,transparent 1.7px) 0 0/10px 10px}
+  @keyframes fspin{to{transform:rotate(360deg)}}
+  .pn{position:absolute;overflow:hidden;border:4px solid #fff;outline:2.5px solid #1f140e;box-shadow:6px 8px 0 rgba(31,20,14,.85);background:#3d2418;opacity:0;animation:pin .75s cubic-bezier(.2,1.4,.4,1) forwards}
+  .pn i{position:absolute;inset:-6%;background:center 25%/cover;animation:kb var(--d,6s) ease-out forwards}
+  @keyframes pin{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.8)}to{opacity:1;transform:rotate(var(--r))}}
+  @keyframes kb{from{transform:scale(1.22) translate(var(--kx),var(--ky))}to{transform:scale(1.02)}}
+  .cap{position:absolute;left:12px;right:12px;bottom:30px;z-index:5;text-align:center;opacity:0;animation:capin .6s .7s cubic-bezier(.2,1.5,.4,1) forwards}
+  @keyframes capin{from{opacity:0;transform:scale(.5) rotate(-8deg)}to{opacity:1;transform:none}}
+  .cap b{display:inline-block;background:#ffe45c;color:#1f140e;border:2.5px solid #1f140e;box-shadow:4px 4px 0 #1f140e;padding:6px 14px;font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase;transform:rotate(-2deg)}
+  .cap small{display:inline-block;margin-top:10px;background:#fff;border:2.5px solid #1f140e;border-radius:18px;padding:3px 16px;font-family:Caveat,cursive;font-size:25px;color:#1f140e}
+  .cap small.ar{font-family:"Aref Ruqaa",serif;font-size:21px;padding:4px 16px}
+  .fl{position:absolute;inset:0;z-index:6;background:#fff;pointer-events:none;animation:ffl .5s ease-out forwards}
+  @keyframes ffl{from{opacity:.95}to{opacity:0}}
+  .pt{position:absolute;z-index:4;pointer-events:none;opacity:0;line-height:1;animation:var(--t) linear var(--dl) infinite}
+  .pt.up{animation-name:fup}.pt.dn{animation-name:fdn}.pt.tw{animation-name:ftw;animation-timing-function:ease-in-out}
+  .pt.pe{width:13px;height:9px;border-radius:60% 0 60% 0}.pt.cf{width:7px;height:12px}
+  @keyframes fup{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-860px)}}
+  @keyframes fdn{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}100%{opacity:.2;transform:translate(var(--dx),870px) rotate(540deg)}}
+  @keyframes ftw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+  .fend{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(31,20,14,.6);animation:ffi .6s ease-out}
+  .fend p{margin:0 0 8px;font-family:Caveat,cursive;font-size:38px;color:#fff}
+  @keyframes ffi{from{opacity:0}}
+  .fend button{min-height:48px;min-width:190px;border-radius:999px;background:#fff;color:var(--choc);font-weight:800;border:2.5px solid #1f140e;box-shadow:4px 4px 0 #1f140e}
   </style>
   <div class="scr" id="story"><div class="bars" id="bars"></div><button class="sx" id="sx" aria-label="Close">×</button><div id="slides"></div><div class="tz l" id="tl"></div><div class="tz r" id="tr"></div></div>
 </div>
@@ -418,6 +445,7 @@ R.photos=()=>`<style>
 .stc .big em,.qc .big em{font-style:normal;color:#f3c58a}
 .stc .sm{opacity:.9}
 .stc small{display:block;margin-top:14px;font-size:13px;opacity:.75}
+.wf{margin-top:18px;min-height:50px;padding:0 26px;border-radius:999px;background:#ffe45c;color:#1f140e;font-weight:800;font-size:17px;border:2.5px solid #1f140e;box-shadow:4px 4px 0 #1f140e;animation:nu 2.4s ease-in-out infinite}
 .qc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:4/5;margin-top:2px;padding:0 20px 22px;color:#fff;text-align:start;background:var(--choc) center 25%/cover}
 .qc::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(20,10,6,.88))}
 .qc>*{position:relative}
@@ -436,11 +464,12 @@ R.photos=()=>`<style>
 .lb .nav{display:flex;gap:12px;margin-top:20px}
 .lb .nav button{min-height:44px;min-width:88px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-weight:600}
 </style>
-<div class="stc"><div class="k">${S[0].k}</div><div class="big">${S[0].big}</div><div class="sm">${S[0].sm}</div><small>${PH.length} memories · tap any photo to hear its song ♪</small></div>
+<div class="stc"><div class="k">${S[0].k}</div><div class="big">${S[0].big}</div><div class="sm">${S[0].sm}</div><button class="wf" id="wf">▶ Watch our story</button><small>${PH.length} memories · tap any photo to hear its song ♪</small></div>
 <div class="stf">${feedHTML()}</div>
 <p class="qt" style="padding:0 18px 40px">I'd choose you in every photo, every place, every year</p>
 <div class="lb" id="lb"><div class="pol"><img id="lbi" alt=""><p id="lbc"></p></div><p id="lbm" style="color:#f3c58a;margin:12px 0 0;min-height:1.3em"></p><div class="nav"><button id="lbp">‹ prev</button><button id="lbx">close</button><button id="lbn">next ›</button></div></div>`;
 X.photos=()=>{
+ $('wf').onclick=openFilm;
  let k=0;const lb=$('lb');sheet.appendChild(lb);const L=FEED.map(x=>x.p);   // feed order
  let au=null;const stop=()=>{if(au){au.pause();au=null}$('lbm').textContent=''};
  const sh=i=>{k=(i+L.length)%L.length;$('lbi').src=IM(L[k][0]);$('lbc').textContent=L[k][1];lb.classList.add('on');
@@ -736,6 +765,56 @@ function closeStory(){clearTimeout(tm);$('story').classList.remove('on')}
 $('sx').onclick=closeStory;
 $('tl').onclick=()=>{si=Math.max(0,si-1);drawS()};
 $('tr').onclick=()=>{if(si<S.length-1){si++;drawS()}else closeStory()};
+
+/* ---------- our film: the story told with our photos, comic style ----------
+   Song: put audio/film.mp3 (or .m4a) in the audio folder. START.film sets where it begins. */
+const FILM=[
+ {im:['collage'],t:'Hamoudy &amp; Noury',s:'a love story ♥',fx:'spark',d:4.5},
+ {im:['gold','engage','sofa'],t:'The day I said yes',s:'and I\'d say it again',fx:'spark',d:5},
+ {im:['rings','hands','heart2','myday'],t:'Ring check',s:'showing off to everyone',fx:'spark',d:5},
+ {im:['park','park2','gazebo','night'],t:'Our nights out',s:'under the city lights',fx:'stars',d:5},
+ {im:['hush.webp','hushcup.webp','coffeeheart.webp','cakedate.webp'],t:'Coffee dates',s:'the coffee is just an excuse',fx:'hearts',d:5},
+ {im:['pink','shy.webp','kiss','green'],t:'You make me blush',s:'minutes counted: ∞',fx:'hearts',d:5},
+ {im:['seaside','statue','selfie','sky'],t:'Little adventures',s:'more trips, more laughs, more you',fx:'spark',d:5},
+ {im:['trophy','thumbs','cafe','tag'],t:'Partners in everything',s:'best partner of the year',fx:'confetti',d:5},
+ {im:['fam1','fam2','fam3'],t:'Our people',s:'peace from the whole crew',fx:'confetti',d:5},
+ {im:['blue.webp','white','bench','red'],t:'My safe place',s:'right here, next to you',fx:'hearts',d:5},
+ {im:['cheek','mirror','wall','cat'],t:'I chose you',s:'لقد اخترتك صديقًا وحبيبًا لعمري',ar:1,fx:'petals',d:5.5},
+ {im:['heart'],t:'Happy birthday, Habibii',s:'30 January · 12:00 · see you there',fx:'hearts',d:6}
+];
+// panel boxes: [left%, top%, width%, height%, tilt]
+const LAY={1:[[6,12,88,68,-2]],
+ 2:[[5,12,64,40,-3],[31,44,64,39,3]],
+ 3:[[5,12,90,35,-2],[5,50,44,32,3],[51,50,44,32,-3]],
+ 4:[[5,12,44,34,-3],[51,14,44,34,3],[5,49,44,33,2],[51,51,44,33,-2]]};
+let fi=0,ftm=null,fau=null;
+function particles(el,k){let h='';const R=(a,b)=>(a+Math.random()*(b-a)).toFixed(1);
+ for(let i=0;i<20;i++){
+  if(k==='hearts')h+=`<span class="pt up" style="left:${R(0,95)}%;bottom:-30px;font-size:${R(14,30)}px;color:${['#e3655e','#ff8fa3','#b3302a','#fff'][i%4]};--dx:${R(-40,40)}px;--t:${R(3,5.5)}s;--dl:${R(0,3)}s">♥</span>`;
+  else if(k==='spark'||k==='stars')h+=`<span class="pt tw" style="left:${R(2,94)}%;top:${R(8,88)}%;font-size:${R(10,26)}px;color:${k==='stars'?'#fff':['#ffd76a','#fff','#f3c58a'][i%3]};--t:${R(1.2,2.4)}s;--dl:${R(0,2.5)}s">✦</span>`;
+  else h+=`<span class="pt dn ${k==='petals'?'pe':'cf'}" style="left:${R(0,98)}%;top:-30px;background:${k==='petals'?['#d0453d','#ff8fa3','#b3302a'][i%3]:['#ffd76a','#e3655e','#7ac77a','#6fb3e8','#fff'][i%5]};--dx:${R(-60,60)}px;--t:${R(3,5)}s;--dl:${R(0,3)}s"></span>`}
+ el.insertAdjacentHTML('beforeend',h)}
+function drawF(){
+ const sc=FILM[fi],L=LAY[sc.im.length];
+ $('bars').innerHTML=FILM.map((f,i)=>`<i class="${i<fi?'done':i===fi?'run':''}"><b style="animation-duration:${f.d}s"></b></i>`).join('');
+ const pans=sc.im.map((f,j)=>{const [x,y,w,h,r]=L[j],lft=j%2===0;
+  return `<div class="pn" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--r:${r}deg;--fr:${r*4}deg;--fx:${lft?'-110%':'110%'};--fy:${j>1?'50px':'-30px'};animation-delay:${(.2+j*.5).toFixed(2)}s"><i style="background-image:url(${IM(f)});--d:${sc.d+1.5}s;--kx:${lft?'3%':'-3%'};--ky:${j%3?'2%':'-2%'}"></i></div>`}).join('');
+ $('slides').innerHTML=`<div class="fm"><div class="bgx"></div><div class="dots"></div>${pans}<div class="cap"><b>${sc.t}</b><br><small${sc.ar?' class="ar"':''}>${sc.s}</small></div><div class="fl"></div></div>`;
+ particles($('slides').firstElementChild,sc.fx);
+ clearTimeout(ftm);ftm=setTimeout(()=>{if(fi<FILM.length-1){fi++;drawF()}else endF()},sc.d*1000);
+}
+function endF(){const fm=$('slides').firstElementChild;if(!fm||$('frp'))return;
+ fm.insertAdjacentHTML('beforeend',`<div class="fend"><p>to be continued… ♥</p><button id="frp">↺ watch again</button><button id="fcl">close</button></div>`);
+ $('frp').onclick=e=>{e.stopPropagation();openFilm()};$('fcl').onclick=e=>{e.stopPropagation();closeFilm()}}
+function openFilm(){fi=0;$('story').classList.add('on');pauseMusic();
+ const t0=sec(START.film);
+ if(!fau){const a=new Audio();fau=a;a.loop=true;a.addEventListener('loadedmetadata',()=>{if(t0&&!a.src.endsWith('.wav'))a.currentTime=t0});playFirst(a,['audio/film.mp3','audio/film.m4a','audio/tmp3.wav']).catch(()=>{})}
+ else{fau.currentTime=fau.src.endsWith('.wav')?0:t0;fau.play().catch(()=>{})}
+ drawF()}
+function closeFilm(){clearTimeout(ftm);$('story').classList.remove('on');if(fau){fau.pause();fau=null}}
+$('sx').onclick=closeFilm;
+$('tl').onclick=()=>{fi=Math.max(0,fi-1);drawF()};
+$('tr').onclick=()=>{if(fi<FILM.length-1){fi++;drawF()}else{clearTimeout(ftm);endF()}};
 
 /* ---------- load every picture up front, and retry any that fail ---------- */
 const PM={};
